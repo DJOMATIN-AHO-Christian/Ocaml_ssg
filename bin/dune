@@ -1,0 +1,4 @@
+(executable
+ (public_name ssg)
+ (name main)
+ (libraries omd str))

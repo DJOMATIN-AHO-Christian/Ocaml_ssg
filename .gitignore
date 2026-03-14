@@ -1,0 +1,6 @@
+_build/
+*.install
+*.log
+logs*.txt
+public/
+.docker-compose.yml.*

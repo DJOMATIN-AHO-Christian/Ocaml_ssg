@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  generator:
+    image: ocaml/opam:debian-12-ocaml-5.1
+    volumes:
+      - .:/app
+    working_dir: /app
+    command: >
+      bash -c "sudo chown -R opam:opam /app && 
+               opam update && 
+               opam install -y dune omd && 
+               eval $$(opam env) && 
+               dune build && 
+               dune exec bin/main.exe"
